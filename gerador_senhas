@@ -1,0 +1,32 @@
+const letra = 'a b  c d e f g h i j k l m n o p q r s t u v w x y z';
+const numero = '0 1 2 3 4 5 6 7 8 9';
+const letraMaiuscula = letra.toUpperCase();
+const caracteresEspeciais = '! @ # $ % ^ & * ( ) _ + ~ ` | } { [ ] : ; ? > < , . / - =';
+
+function tamanhoSenhaAleatoria(){
+    let numero = Math.floor(Math.random() * 20) + 1;
+    if(numero < 8 || numero > 12){
+        return tamanhoSenhaAleatoria();
+    }
+    return numero;
+}
+const tamanho = tamanhoSenhaAleatoria();
+console.log('Tamanho da senha:', tamanho);
+
+function gerarSenha(tamanho){
+    
+let arrayLetras = letra.split(' ');
+    let arrayNumero = numero.split(' ');
+    let arrayLetraMaiuscula = letraMaiuscula.split(' ');
+    let arrayCaracteresEspeciais = caracteresEspeciais.split(' ');
+
+    let arrayTotal = [...arrayLetras, ...arrayNumero, ...arrayLetraMaiuscula, ...arrayCaracteresEspeciais];
+    let senha = '';
+    
+    for(let i = 0; i < tamanho; i++){
+        let indiceAleatorio = Math.floor(Math.random() * arrayTotal.length);
+        senha += arrayTotal[indiceAleatorio];
+    }
+    return senha;
+}
+console.log('Senha gerada:', gerarSenha(tamanho));
